@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Gift ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    color: #54363B;
+    background: radial-gradient(circle at center,
+        #fffdfb, #fff0e9 60%, #f9dfe2);
+}
+
+#ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    bottom: -30px;
+    animation: floatUp linear infinite;
+    opacity: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    15%, 80% { opacity: .7; }
+    100% {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+main {
+    width: 100%;
+    max-width: 440px;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    color: #b94360;
+}
+
+.handwritten {
+    font-family: 'Caveat', cursive;
+    font-size: 27px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.gift {
+    background: none;
+    animation: giftWiggle 2.8s infinite;
+    filter: drop-shadow(0 18px 20px #d8799145);
+}
+
+@keyframes giftWiggle {
+    0%,100% { transform: translateY(0) rotate(0); }
+    25% { transform: translateY(-10px) rotate(-3deg); }
+    50% { transform: translateY(-4px) rotate(3deg); }
+    75% { transform: translateY(-8px) rotate(-2deg); }
+}
+
+.gift svg {
+    width: 250px;
+    max-width: 80vw;
+}
+
+#gift-lid {
+    transform-origin: center;
+}
+
+.open-lid {
+    animation: lidOpen .85s forwards;
+}
+
+@keyframes lidOpen {
+    0% { transform: translateY(0); opacity: 1; }
+    100% {
+        transform: translate(65px,-220px) rotate(38deg);
+        opacity: 0;
+    }
+}
+
+#gift-base {
+    transform-origin: bottom center;
+}
+
+.open-base {
+    animation: boxOut .85s forwards;
+}
+
+@keyframes boxOut {
+    to {
+        transform: translateY(140px) scale(.75);
+        opacity: 0;
+    }
+}
+
+#note {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: #38232b77;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.note-card {
+    background: #fffaf7;
+    padding: 30px 24px;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 340px;
+    box-shadow: 0 15px 50px #48232b30;
+    animation: noteIn .5s ease;
+}
+
+@keyframes noteIn {
+    from {
+        opacity: 0;
+        transform: scale(.8) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #efc5ce;
+    border-radius: 12px;
+    outline: none;
+    font-size: 16px;
+    margin: 15px 0;
+    background: white;
+}
+
+input:focus {
+    border-color: #e85d75;
+}
+
+.action {
+    padding: 13px 24px;
+    border-radius: 30px;
+    color: white;
+    font-weight: 700;
+    background: linear-gradient(120deg,#ff8299,#df4968);
+    box-shadow: 0 7px 18px #e85d7540;
+    transition: .2s;
+}
+
+.action:active {
+    transform: scale(.94);
+}
+
+#reveal {
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px) scale(.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.bouquet {
+    width: 100%;
+    max-width: 330px;
+    overflow: visible;
+    filter: drop-shadow(0 15px 18px #b94d6540);
+    animation: bloom 1s cubic-bezier(.34,1.56,.64,1);
+}
+
+@keyframes bloom {
+    from { opacity: 0; transform: scale(.35) translateY(50px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+#flowers {
+    transform-origin: 160px 300px;
+    animation: sway 4s ease-in-out infinite;
+}
+
+@keyframes sway {
+    0%,100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(1.5deg); }
+}
+
+.message {
+    font-family: 'Playfair Display',serif;
+    font-size: 25px;
+    color: #bd4965;
+    margin: 10px 0;
+}
+
+.submessage {
+    font-family: 'Caveat',cursive;
+    font-size: 25px;
+    color: #80565c;
+}
+
+#replay {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    padding: 10px 17px;
+    border-radius: 30px;
+    background: #ffffffd9;
+    color: #b94360;
+    z-index: 20;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+#feedback {
+    color: #52946e;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 30;
+    animation: petalFly 1.5s ease-out forwards;
+}
+
+@keyframes petalFly {
+    to {
+        transform: translate(var(--x),var(--y)) rotate(var(--r)) scale(.3);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="ambient"></div>
+
+<button id="replay" class="hidden">↻ Знову</button>
+
+<main>
+
+<section id="gift-stage">
+    <div style="margin-bottom:25px;">
+        <div style="font-size:45px;color:#ed9baa;">♡</div>
+        <h1>Для тебе...</h1>
+        <p class="handwritten">Я підготував дещо особливе</p>
+    </div>
+
+    <button class="gift" id="gift-trigger" aria-label="Відкрити подарунок">
+        <svg viewBox="0 0 260 260" fill="none">
+            <defs>
+                <linearGradient id="box" x1="40" y1="100" x2="220" y2="240">
+                    <stop stop-color="#ff9bac"/>
+                    <stop offset="1" stop-color="#df3f60"/>
+                </linearGradient>
+                <linearGradient id="gold" x1="100" y1="50" x2="160" y2="230">
+                    <stop stop-color="#fff1b5"/>
+                    <stop offset="1" stop-color="#efa32e"/>
+                </linearGradient>
+            </defs>
+
+            <ellipse cx="130" cy="238" rx="76" ry="12"
+                     fill="#d98a96" opacity=".3"/>
+
+            <g id="gift-base">
+                <rect x="48" y="112" width="164" height="122"
+                      rx="18" fill="url(#box)"/>
+                <rect x="114" y="112" width="32" height="122"
+                      fill="url(#gold)"/>
+                <circle cx="78" cy="152" r="4" fill="white" opacity=".4"/>
+                <circle cx="182" cy="148" r="4" fill="white" opacity=".4"/>
+            </g>
+
+            <g id="gift-lid">
+                <path d="M122 82C90 35 52 45 58 68C64 91 104 91 128 86Z"
+                      fill="url(#gold)"/>
+                <path d="M138 82C170 35 208 45 202 68C196 91 156 91 132 86Z"
+                      fill="url(#gold)"/>
+
+                <path d="M122 82L85 123L106 129L130 86Z" fill="#e89423"/>
+                <path d="M138 82L175 123L154 129L130 86Z" fill="#e89423"/>
+
+                <rect x="38" y="82" width="184" height="34"
+                      rx="12" fill="#ff758f"/>
+                <rect x="113" y="82" width="34" height="34"
